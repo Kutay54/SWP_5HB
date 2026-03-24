@@ -1,0 +1,5 @@
+The area of the object is: 28.274333882308138
+true
+false
+3
+No geometry found for id 4.

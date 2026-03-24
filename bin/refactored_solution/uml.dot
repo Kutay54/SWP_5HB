@@ -1,0 +1,26 @@
+digraph UML {
+  rankdir=TB;
+  graph [pad=0.2, nodesep=0.5, ranksep=0.8];
+  node [shape=record, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowsize=0.8];
+
+  Geometry [label="{abstract Geometry| - id: int\l- filled: boolean\l- color: String\l| + calculateArea(): double\l+ getPerimeter(): double\l+ compareTo(other: Geometry): int\l+ getId(): int\l+ isFilled(): boolean\l+ setFilled(filled: boolean): void\l+ getColor(): String\l+ setColor(color: String): void\l}"];
+  Circle [label="{Circle| - radius: double\l| + getRadius(): double\l+ setRadius(radius: double): void\l+ getDiameter(): double\l+ calculateArea(): double\l+ getPerimeter(): double\l}"];
+  Rectangle [label="{Rectangle| - width: double\l- height: double\l| + getWidth(): double\l+ getHeight(): double\l+ calculateArea(): double\l+ getPerimeter(): double\l}"];
+  Square [label="{Square| | + getSide(): double\l}"];
+  GeometryCollection [label="{GeometryCollection| - elements: List of T\l- elementsById: Map of Integer to T\l| + add(geometry: T): void\l+ remove(geometry: T): boolean\l+ contains(geometry: T): boolean\l+ getById(id: int): T\l+ getAll(): List of T\l+ size(): int\l}"];
+  IdException [label="{IdException| | }"];
+  InvalidAccessException [label="{InvalidAccessException| | }"];
+  DrawIt [label="{DrawIt| | + main(args: String[]): void\l}"];
+
+  Circle -> Geometry [arrowhead=empty];
+  Rectangle -> Geometry [arrowhead=empty];
+  Square -> Rectangle [arrowhead=empty];
+  GeometryCollection -> Geometry [style=dashed, label="stores"];
+  GeometryCollection -> IdException [style=dashed, label="throws"];
+  GeometryCollection -> InvalidAccessException [style=dashed, label="throws"];
+  Geometry -> IdException [style=dashed, label="validates id"];
+  DrawIt -> GeometryCollection [style=dashed, label="uses"];
+  DrawIt -> Rectangle [style=dashed];
+  DrawIt -> Circle [style=dashed];
+}
