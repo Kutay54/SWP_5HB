@@ -2,35 +2,48 @@ package refactoring;
 
 public class Circle extends Geometry {
 
-	
-	private double radius;
-	
+    private double radius;
 
-	public Circle(int id, boolean isFilled, String color, double radius) {
-		super(id, isFilled, color);
-		this.radius = radius;
-	}
+   
+    public Circle(int id, boolean filled, String color, double radius) throws IdException {
+        super(id, filled, color);
+        setRadius(radius);
+    }
 
-	public double getRadius() {
-		return radius;
-	}
+    /**
+     * Liefert den aktuell gesetzten Radius.
+     *
+     */
+    public double getRadius() {
+        return radius;
+    }
 
-	public void setRadius(double radius) {
-		this.radius = radius;
-	}
+    /**
+     * Setzt den Radius.
+     *
+     */
+    public void setRadius(double radius) {
+        if (radius <= 0) {
+            throw new IllegalArgumentException("Radius must be greater than zero.");
+        }
+        this.radius = radius;
+    }
 
-	@Override
-	public double calculateArea() {
-		return radius * radius * Math.PI;
-	}
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
 
-	public double getDiameter() {
-		return 2 * radius;
-	}
+    /**
+     * Berechnet den Durchmesser aus dem aktuellen Radius.
+     *
+     */
+    public double getDiameter() {
+        return 2 * radius;
+    }
 
-	@Override
-	public double getPerimeter() {
-		return 2 * radius * Math.PI;
-	}
-
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
 }

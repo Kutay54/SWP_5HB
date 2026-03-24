@@ -1,22 +1,20 @@
 package refactoring;
 
-public class Square extends Geometry {
-	private double length;
 
+public class Square extends Rectangle {
 
-	public Square(int id, boolean isFilled, String color, double length) {
-		super(id, isFilled, color);
-		this.length = length;
-	}
+    /**
+     * Erzeugt ein Quadrat.
+     */
+    public Square(int id, boolean filled, String color, double side) throws IdException {
+        super(id, filled, color, side, side);
+    }
 
-	@Override
-	public double calculateArea() {
-		return length * length;
-	}
-
-	@Override
-	public double getPerimeter() {
-		return 4 * length;
-	}
-
+    /**
+     * Leitet die Seitenlänge aus der Rechteckbasis ab.
+     *
+     */
+    public double getSide() {
+        return getWidth();
+    }
 }

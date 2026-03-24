@@ -1,62 +1,90 @@
 package refactoring;
 
+import java.util.Objects;
+
 public abstract class Geometry implements Comparable<Geometry> {
 
-	
-	private int id;
-	private boolean isFilled;
-	private String color;
-	
-	
+    private final int id;
+    private boolean filled;
+    private String color;
 
-	public Geometry(int id, boolean isFilled, String color) {
-		super();
-		this.id = id;
-		this.isFilled = isFilled;
-		this.color = color;
-	}
+  
+    protected Geometry(int id, boolean filled, String color) throws IdException {
+        if (id <= 0) {
+            throw new IdException("Id must be greater than zero.");
+        }
+        this.id = id;
+        this.filled = filled;
+        setColor(color);
+    }
 
+    /**
+     * Berechnet den Flächeninhalt.
+     *
+     */
+    public abstract double calculateArea();
 
-	public int getId() {
-		return id;
-	}
-	
-	
-	public boolean isFilled() {
-		return isFilled;
-	}
+    /**
+     * Berechnet den Umfang.
+     *
+     */
+    public abstract double getPerimeter();
 
+    /**
+     * Vergleicht Formen anhand ihres Flächeninhalts.
+     * 
+     */
+    @Override
+    public int compareTo(Geometry other) {
+        return Double.compare(calculateArea(), other.calculateArea());
+    }
 
-	public void setFilled(boolean isFilled) {
-		this.isFilled = isFilled;
-	}
+    /**
+     * Gibt die eindeutige ID der Form zurück.
+     *
+     */
+    public int getId() {
+        return id;
+    }
 
+    /**
+     * Liefert den aktuellen Füllstatus.
+     *
+     */
+    public boolean isFilled() {
+        return filled;
+    }
 
-	public String getColor() {
-		return color;
-	}
+    /**
+     * Ändert den Füllstatus.
+     *
+     */
+    public void setFilled(boolean filled) {
+        this.filled = filled;
+    }
 
+    /**
+     * Gibt die aktuell gesetzte Farbe zurück.
+     *
+     */
+    public String getColor() {
+        return color;
+    }
 
-	public void setColor(String color) {
-		this.color = color;
-	}
+    /**
+     * Setzt die Farbe der Form.
+     */
+    public void setColor(String color) {
+        String normalizedColor = Objects.requireNonNull(color, "Color must not be null.").trim();
+        if (normalizedColor.isEmpty()) {
+            throw new IllegalArgumentException("Color must not be blank.");
+        }
+        this.color = normalizedColor;
+    }
 
-
-	public abstract double calculateArea();
-	
-	public abstract double getPerimeter();
-	
-	
-	@Override
-	public int compareTo(Geometry c) {
-		if (this.calculateArea() > c.calculateArea())
-			return 1;
-		else if (this.calculateArea() < c.calculateArea())
-			return -1;
-		else
-			return 0;
-	}
-
-
-
+    @Override
+    public String toString() {
+        return "%s{id=%d, filled=%s, color='%s'}".formatted(
+                getClass().getSimpleName(), id, filled, color);
+    }
 }
